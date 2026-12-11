@@ -18,13 +18,15 @@ class Solution {
         Queue<TreeNode> queue = new LinkedList<>();
         int depth = 0;
 
-        if(root == null)
-        return 0;
+        if (root == null)
+            return 0;
 
         queue.add(root);
 
-        while (!queue.isEmpty()) {
+        while (true) {
             int childCount = queue.size();
+            if (childCount == 0)
+                return depth;
             while (childCount > 0) {
                 TreeNode node = queue.poll();
 
@@ -37,6 +39,6 @@ class Solution {
             }
             depth++;
         }
-        return depth;
+        // return depth;
     }
 }
