@@ -15,30 +15,38 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-        Queue<TreeNode> queue = new LinkedList<>();
-        int depth = 0;
-
-        if (root == null)
+        if(root == null)
             return 0;
 
-        queue.add(root);
+        int left = maxDepth(root.left);
+        int right = maxDepth(root.right);
+        
+        return 1 + Math.max(left,right);
 
-        while (true) {
-            int childCount = queue.size();
-            if (childCount == 0)
-                return depth;
-            while (childCount > 0) {
-                TreeNode node = queue.poll();
+        // Queue<TreeNode> queue = new LinkedList<>();
+        // int depth = 0;
 
-                if (node.left != null)
-                    queue.add(node.left);
-                if (node.right != null)
-                    queue.add(node.right);
-                childCount--;
+        // if (root == null)
+        //     return 0;
 
-            }
-            depth++;
-        }
-        // return depth;
+        // queue.add(root);
+
+        // while (true) {
+        //     int childCount = queue.size();
+        //     if (childCount == 0)
+        //         return depth;
+        //     while (childCount > 0) {
+        //         TreeNode node = queue.poll();
+
+        //         if (node.left != null)
+        //             queue.add(node.left);
+        //         if (node.right != null)
+        //             queue.add(node.right);
+        //         childCount--;
+
+        //     }
+        //     depth++;
+        // }
+     
     }
 }
