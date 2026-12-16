@@ -19,30 +19,41 @@ class Solution {
         if(root == null)
             return false;
 
-        Stack<TreeNode> path = new Stack<>();
-        Stack<Integer> sumPath  = new Stack<>();
+      //Iterative approach
+        // Stack<TreeNode> path = new Stack<>();
+        // Stack<Integer> sumPath  = new Stack<>();
 
-        path.push(root);
-        sumPath.push(root.val);
+        // path.push(root);
+        // sumPath.push(root.val);
 
-        while(!path.isEmpty()){
-            TreeNode temp = path.pop();
-            int sumVal = sumPath.pop();
+        // while(!path.isEmpty()){
+        //     TreeNode temp = path.pop();
+        //     int sumVal = sumPath.pop();
 
-            if(temp.left == null && temp.right == null && sumVal == targetSum)
-                return true;
+        //     if(temp.left == null && temp.right == null && sumVal == targetSum)
+        //         return true;
 
-            if(temp.left!=null)  {
-                path.push(temp.left);
-                sumPath.push(temp.left.val + sumVal);
-            }  
-            if(temp.right!=null)  {
-                path.push(temp.right);
-                sumPath.push(temp.right.val + sumVal);
-            }  
-        } 
+        //     if(temp.left!=null)  {
+        //         path.push(temp.left);
+        //         sumPath.push(temp.left.val + sumVal);
+        //     }  
+        //     if(temp.right!=null)  {
+        //         path.push(temp.right);
+        //         sumPath.push(temp.right.val + sumVal);
+        //     }  
+        // } 
 
-        return false;   
+        // return false;   
+
+        //Recursive approach
+
+        if(root.left == null && root.right == null && root.val == targetSum)
+            return true;
+
+
+        int remainingSum = targetSum - root.val;
+
+        return hasPathSum(root.left, remainingSum) || hasPathSum(root.right, remainingSum);    
         
     }
 }
