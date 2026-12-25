@@ -15,7 +15,26 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode prev = null;
+        TreeNode curr = root;
+        while(curr!=null || !stack.isEmpty()){
+            while(curr!=null){
+                stack.push(curr);
+                curr = curr.left;
+            }
+
+            curr = stack.pop();
+            if(prev != null){
+                if(curr.val <= prev.val)
+                   return false;
+            }
+            prev = curr;
+            curr = curr.right;
+        }
+
+        return true;
+       // return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     private boolean validate(TreeNode node, long min, long max) {
