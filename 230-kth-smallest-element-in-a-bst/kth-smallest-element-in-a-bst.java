@@ -15,7 +15,7 @@
  */
 class Solution {
     public int kthSmallest(TreeNode root, int k) {
-         Deque<TreeNode> stack = new ArrayDeque<>();
+        Stack<TreeNode> stack = new Stack<>();
         TreeNode current = root;
         
         while (current != null || !stack.isEmpty()) {
